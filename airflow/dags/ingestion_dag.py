@@ -12,6 +12,7 @@ from src.main import main as data_ingestion_main
 from src.data_staging import main as data_staging_main
 
 #TODO: Add a check for the last--modified date of the data in the source API before running the ingestion script.
+#TODO:Cleanup logs to limit to most recent 5 files
 
 def _run_data_ingestion_script(**kwargs):
     kwargs['ti'].log.info(f"Running data_ingestion_main for DAG run {kwargs['dag_run'].run_id} at {datetime.now()}")
