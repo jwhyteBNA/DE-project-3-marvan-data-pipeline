@@ -1,15 +1,12 @@
 import os
 import requests
 from minio import Minio
-from minio.error import S3Error
 from dotenv import load_dotenv
 from io import BytesIO
 import logging
 import polars as pl
-from typing import List
 import zipfile
-import tempfile
-
+from logging.handlers import RotatingFileHandler
 
 
 load_dotenv()
@@ -31,7 +28,8 @@ logging.basicConfig(
     level=logging.INFO,
     format='%(asctime)s - %(levelname)s - %(message)s',
     handlers=[
-        logging.FileHandler(os.path.join('src/logs', 'data_ingestion.log')),
+        RotatingFileHandler(os.path.join('src/logs', 'data_ingestion.log'), maxBytes=10*1024*1024, backupCount=5
+        ),
         logging.StreamHandler()
     ]
 )

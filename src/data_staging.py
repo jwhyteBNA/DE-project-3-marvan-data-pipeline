@@ -28,6 +28,7 @@ logger = logging.getLogger("data_staging")
 logger.setLevel(logging.INFO)
 
 # Create file handler
+#TODO: Set up a rotating file handler to manage log file size
 file_handler = logging.FileHandler(LOG_FILE)
 file_handler.setLevel(logging.INFO)
 formatter = logging.Formatter('%(asctime)s - %(levelname)s - %(message)s')
@@ -44,6 +45,13 @@ logger.addHandler(console_handler)
 logger.info("Logger initialized successfully")
 
 
+def strip_all_extensions(filename: str) -> str:
+    import os
+    base, ext = os.path.splitext(filename)
+    while ext:
+        base, ext = os.path.splitext(base)
+    return base
+
 def process_parquet_object(obj, minio_client, conn, snowflake_db, snowflake_schema):
 
     logger.info(f"Processing {obj.object_name} from Minio bucket.")
@@ -59,7 +67,7 @@ def process_parquet_object(obj, minio_client, conn, snowflake_db, snowflake_sche
         df_file['LOAD_TIMESTAMP_UTC'] = datetime.now(timezone.utc)
         df_file.columns = df_file.columns.str.upper()
 
-        table_name = obj.object_name
+        table_name = strip_all_extensions(obj.object_name)
         logger.info(f"Writing to Snowflake table: {snowflake_db}.{snowflake_schema}")
 
         success, nchunks, nrows, _ = write_pandas(
