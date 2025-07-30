@@ -1,0 +1,17 @@
+dags_of_our_lives:
+  target: dev
+  outputs:
+    dev:
+      type: snowflake
+      account: RTLBHWO-UC30095
+      user: DBT_USER
+      password: YourStrongPasswordForDbtUser
+      role: DBT_ROLE
+      database: PROJECT3_DB
+      warehouse: COMPUTE_WH
+      schema: SILVER
+      threads: 1
+      client_session_keep_alive: False
+
+
+#FIXME:Stop tracking dbt profiles.yml in GIT
