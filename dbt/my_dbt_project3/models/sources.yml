@@ -6,3 +6,5 @@ sources:
     schema: BRONZE    
     tables:
       - name: CA_ANTIBODY
+    
+      - name: US_COVID_TESTS
