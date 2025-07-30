@@ -211,3 +211,4 @@ __marimo__/
 dbt/my_dbt_project3/profiles.yml
 
 
+airflow.db
