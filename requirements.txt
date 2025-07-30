@@ -13,3 +13,4 @@ minio
 pyarrow
 polars
 requests
+openpyxl
