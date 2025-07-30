@@ -1,0 +1,8 @@
+version: 2
+
+sources:
+  - name: COVID_19_DATA
+    database: PROJECT3_DB
+    schema: BRONZE    
+    tables:
+      - name: CA_ANTIBODY
