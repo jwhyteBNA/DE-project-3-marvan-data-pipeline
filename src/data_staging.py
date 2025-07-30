@@ -107,10 +107,7 @@ def main():
     SNOWFLAKE_SCHEMA_BRONZE = os.getenv('SNOWFLAKE_SCHEMA_BRONZE')
     SNOWFLAKE_WAREHOUSE = os.getenv('SNOWFLAKE_WAREHOUSE')
     SNOWFLAKE_ROLE = os.getenv('SNOWFLAKE_ROLE')
-
-    # TARGET_TABLE_NAME = "STARWARS_CREATURES_RAW_PANDAS"
-
-
+    
     # Connect to MinIO client
     minio_client = None
     conn = None

@@ -1,0 +1,16 @@
+{{ config(
+    materialized='incremental',
+    unique_key='ID',
+) }}
+
+SELECT
+    ROW_NUMBER() OVER (ORDER BY VECTOR) AS ID,
+    REF_DATE,
+    GEO,
+    "NORTH AMERICAN INDUSTRY CLASSIFICATION SYSTEM (NAICS)" AS NAICS,
+    "COVID-19 RAPID TEST KITS DEMAND AND USAGE" as COVID_19_RAPID_TEST_KITS_DEMAND_AND_USAGE,
+    VALUE,
+    STATUS as data_quality,
+    UOM,
+    VECTOR
+FROM {{ source('COVID_19_DATA', 'CA_COVID_TESTS') }}
