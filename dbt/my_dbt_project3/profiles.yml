@@ -3,9 +3,9 @@ dags_of_our_lives:
   outputs:
     dev:
       type: snowflake
-      account: pqsmwym-ana10322
+      account: RTLBHWO-UC30095
       user: DBT_USER
-      password: dbt_test234!
+      password: YourStrongPasswordForDbtUser
       role: DBT_ROLE
       database: PROJECT3_DB
       warehouse: COMPUTE_WH
