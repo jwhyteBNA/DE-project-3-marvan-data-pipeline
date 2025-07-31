@@ -1,0 +1,141 @@
+version: 2
+
+models:
+  - name: SILVER_CA_ANTIBODY
+    description: "Cleaned and standardized Canadian antibody data from the bronze layer"
+    tests:
+      - dbt_utils.equal_rowcount:
+          compare_model: source('COVID_19_DATA', 'CA_ANTIBODY')
+    columns:
+      - name: ID
+        description: "Unique identifier for each record"
+        tests:
+          - not_null
+          - unique
+      - name: REF_DATE
+        description: "Reference date for the data"
+        tests:
+          - not_null
+      - name: GEO
+        description: "Geographic location"
+        tests:
+          - not_null
+          - dbt_utils.not_empty_string
+      - name: DGUID
+        description: "Dissemination geography unique identifier"
+        tests:
+          - not_null
+      - name: SEX_AT_BIRTH
+        description: "Sex at birth category"
+        tests:
+          - accepted_values:
+              values: ['Both sexes', 'Males', 'Females', 'Male', 'Female']
+      - name: AGE_GROUP
+        description: "Age group category"
+        tests:
+          - not_null
+          - dbt_utils.not_empty_string
+      - name: VALUE
+        description: "Numeric value for the measurement"
+        tests:
+          - not_null
+      - name: CHARACTERISTICS
+        description: "Characteristics being measured"
+        tests:
+          - not_null
+      - name: UOM_ID
+        description: "Unit of measure identifier"
+        tests:
+          - not_null
+      - name: VECTOR
+        description: "Unique vector identifier from source"
+        tests:
+          - not_null
+      - name: COORDINATE
+        description: "Coordinate information"
+
+  - name: SILVER_US_COVID_TESTS
+    description: "Cleaned and standardized US COVID test data from the bronze layer"
+    tests:
+      - dbt_utils.equal_rowcount:
+          compare_model: source('COVID_19_DATA', 'US_COVID_TESTS')
+    columns:
+      - name: ID
+        description: "Unique identifier for each record"
+        tests:
+          - not_null
+          - unique
+      - name: DATA_AS_OF
+        description: "Date when data was collected"
+        tests:
+          - not_null
+      - name: JURISDICTION_RESIDENCE
+        description: "Jurisdiction of residence"
+        tests:
+          - not_null
+          - dbt_utils.not_empty_string
+      - name: DATA_PERIOD_START
+        description: "Start date of data period"
+      - name: DATA_PERIOD_END
+        description: "End date of data period"
+      - name: GROUP_NAME
+        description: "Demographic group classification"
+      - name: SUBGROUP1
+        description: "First subgroup classification"
+      - name: SUBGROUP2
+        description: "Second subgroup classification"
+      - name: COVID_DEATHS
+        description: "Number of COVID deaths"
+      - name: CRUDE_COVID_RATE
+        description: "Crude COVID rate"
+      - name: AA_COVID_RATE
+        description: "Age-adjusted COVID rate"
+      - name: CRUDE_COVID_RATE_ANN
+        description: "Annualized crude COVID rate"
+      - name: AA_COVID_RATE_ANN
+        description: "Annualized age-adjusted COVID rate"
+      - name: FOOTNOTE
+        description: "Additional notes or qualifications"
+
+  - name: SILVER_CA_COVID_TESTS
+    description: "Cleaned and standardized Canadian COVID test data from the bronze layer"
+    tests:
+      - dbt_utils.equal_rowcount:
+          compare_model: source('COVID_19_DATA', 'CA_COVID_TESTS')
+    columns:
+      - name: ID
+        description: "Unique identifier for each record"
+        tests:
+          - not_null
+          - unique
+      - name: REF_DATE
+        description: "Reference date for the data"
+        tests:
+          - not_null
+      - name: GEO
+        description: "Geographic location"
+        tests:
+          - not_null
+          - dbt_utils.not_empty_string
+      - name: NAICS
+        description: "North American Industry Classification System code"
+        tests:
+          - not_null
+      - name: COVID_19_RAPID_TEST_KITS_DEMAND_AND_USAGE
+        description: "COVID-19 rapid test kits demand and usage information"
+        tests:
+          - not_null
+      - name: VALUE
+        description: "Numeric value for the measurement"
+        tests:
+          - not_null
+      - name: DATA_QUALITY
+        description: "Data quality status indicator"
+      - name: UOM
+        description: "Unit of measure"
+        tests:
+          - not_null
+      - name: VECTOR
+        description: "Unique vector identifier from source"
+        tests:
+          - not_null
