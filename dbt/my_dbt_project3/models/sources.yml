@@ -62,8 +62,16 @@ sources:
             tests:
               - not_null
               - unique
-
+  - name: CA_COVID_TESTS 
       - name: US_COVID_TESTS
+
+  - name: CLEANED_DATA
+    database: PROJECT3_DB
+    schema: SILVER
+    tables:
+      - name: SILVER_CA_ANTIBODY
+      - name: SILVER_CA_COVID_TESTS
+      - name: SILVER_US_COVID_TESTS
         description: "US COVID-19 data from CDC"
         columns:
           - name: DATA_AS_OF
