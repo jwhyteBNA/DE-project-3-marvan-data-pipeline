@@ -6,7 +6,97 @@ sources:
     schema: BRONZE    
     tables:
       - name: CA_ANTIBODY
-      - name: CA_COVID_TESTS 
+        description: "Canadian antibody data from Statistics Canada"
+        columns:
+          - name: REF_DATE
+            description: "Reference date for the data"
+            tests:
+              - not_null
+          - name: GEO
+            description: "Geographic location"
+            tests:
+              - not_null
+          - name: DGUID
+            description: "Dissemination geography unique identifier"
+          - name: "SEX AT BIRTH"
+            description: "Sex at birth category"
+          - name: "AGE GROUP"
+            description: "Age group category"
+          - name: VALUE
+            description: "Numeric value for the measurement"
+            tests:
+              - not_null
+          - name: CHARACTERISTICS
+            description: "Characteristics being measured"
+          - name: UOM_ID
+            description: "Unit of measure identifier"
+          - name: VECTOR
+            description: "Unique vector identifier"
+            tests:
+              - not_null
+              - unique
+          - name: COORDINATE
+            description: "Coordinate information"
+
+      - name: CA_COVID_TESTS
+        description: "Canadian COVID-19 testing data"
+        columns:
+          - name: REF_DATE
+            description: "Reference date"
+            tests:
+              - not_null
+          - name: GEO
+            description: "Geographic location"
+            tests:
+              - not_null
+          - name: DGUID
+            description: "Dissemination geography unique identifier"
+          - name: CHARACTERISTICS
+            description: "Testing characteristics"
+          - name: VALUE
+            description: "Test count or rate"
+          - name: UOM_ID
+            description: "Unit of measure identifier"
+          - name: VECTOR
+            description: "Unique vector identifier"
+            tests:
+              - not_null
+              - unique
+
+        description: "US COVID-19 data from CDC"
+        columns:
+          - name: DATA_AS_OF
+            description: "Data collection date"
+            tests:
+              - not_null
+          - name: JURISDICTION_RESIDENCE
+            description: "State or jurisdiction"
+            tests:
+              - not_null
+          - name: DATA_PERIOD_START
+            description: "Start of data period"
+          - name: DATA_PERIOD_END
+            description: "End of data period"
+          - name: "GROUP"
+            description: "Demographic group"
+          - name: SUBGROUP1
+            description: "First subgroup classification"
+          - name: SUBGROUP2
+            description: "Second subgroup classification"
+          - name: COVID_DEATHS
+            description: "Number of COVID deaths"
+          - name: CRUDE_COVID_RATE
+            description: "Crude COVID rate"
+          - name: AA_COVID_RATE
+            description: "Age-adjusted COVID rate"
+          - name: CRUDE_COVID_RATE_ANN
+            description: "Annualized crude COVID rate"
+          - name: AA_COVID_RATE_ANN
+            description: "Annualized age-adjusted COVID rate"
+          - name: FOOTNOTE
+            description: "Additional notes"
+
+          - name: CA_COVID_TESTS 
       - name: US_COVID_TESTS
 
   - name: CLEANED_DATA
