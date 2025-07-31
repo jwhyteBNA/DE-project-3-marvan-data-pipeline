@@ -8,3 +8,11 @@ sources:
       - name: CA_ANTIBODY
       - name: CA_COVID_TESTS 
       - name: US_COVID_TESTS
+
+  - name: CLEANED_DATA
+    database: PROJECT3_DB
+    schema: SILVER
+    tables:
+      - name: SILVER_CA_ANTIBODY
+      - name: SILVER_CA_COVID_TESTS
+      - name: SILVER_US_COVID_TESTS
