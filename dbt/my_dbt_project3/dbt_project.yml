@@ -18,3 +18,7 @@ models:
   my_dbt_project3:
     silver:
       +materialized: incremental
+      +schema: SILVER
+    gold:
+      +materialized: incremental
+      +schema: GOLD
