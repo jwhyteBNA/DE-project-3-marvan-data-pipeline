@@ -7,41 +7,37 @@ import snowflake.connector
 from dotenv import load_dotenv
 from datetime import datetime, timezone
 from snowflake.connector.pandas_tools import write_pandas
+from logging.handlers import RotatingFileHandler
 import pandas as pd
 
 
-# Load environment variables
 load_dotenv()
 
 
-# Set up logging
 VSCODE_WORKSPACE_FOLDER = os.getenv('VSCODE_WORKSPACE_FOLDER', os.getcwd())
 LOG_DIR = os.path.join(VSCODE_WORKSPACE_FOLDER, 'src/logs')
 os.makedirs(LOG_DIR, exist_ok=True)
 
 LOG_FILE = os.path.join(LOG_DIR, 'data_staging.log')
 
-# Clear any existing handlers to avoid duplicates
+
 logging.getLogger("data_staging").handlers.clear()
 
 logger = logging.getLogger("data_staging")
 logger.setLevel(logging.INFO)
 
-# Create file handler
-#TODO: Set up a rotating file handler to manage log file size
-file_handler = logging.FileHandler(LOG_FILE)
+file_handler = RotatingFileHandler(LOG_FILE, maxBytes=10*1024*1024, backupCount=5)
 file_handler.setLevel(logging.INFO)
 formatter = logging.Formatter('%(asctime)s - %(levelname)s - %(message)s')
 file_handler.setFormatter(formatter)
 logger.addHandler(file_handler)
 
-# Create console handler
+
 console_handler = logging.StreamHandler()
 console_handler.setLevel(logging.INFO)
 console_handler.setFormatter(formatter)
 logger.addHandler(console_handler)
 
-# Test that logging is working
 logger.info("Logger initialized successfully")
 
 
@@ -95,7 +91,6 @@ def process_parquet_object(obj, minio_client, conn, snowflake_db, snowflake_sche
 
 
 def main(): 
-      # Load MinIO and Snowflake credentials from environment variables
     MINIO_EXTERNAL_URL = os.getenv('MINIO_EXTERNAL_URL')
     MINIO_BUCKET_NAME = os.getenv('MINIO_BUCKET_NAME')
     MINIO_ACCESS_KEY = os.getenv('MINIO_ACCESS_KEY')
@@ -108,10 +103,6 @@ def main():
     SNOWFLAKE_WAREHOUSE = os.getenv('SNOWFLAKE_WAREHOUSE')
     SNOWFLAKE_ROLE = os.getenv('SNOWFLAKE_ROLE')
 
-    # TARGET_TABLE_NAME = "STARWARS_CREATURES_RAW_PANDAS"
-
-
-    # Connect to MinIO client
     minio_client = None
     conn = None
 
@@ -128,7 +119,6 @@ def main():
         raise
 
 
-    # Connect to Snowflake
     conn = snowflake.connector.connect(
         user=SNOWFLAKE_USER,
         password=SNOWFLAKE_PASSWORD,
