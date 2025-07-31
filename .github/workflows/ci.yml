@@ -23,5 +23,5 @@ jobs:
       with:
         python-version: '3.11'
     - run: pip install dbt-core dbt-snowflake
-    - run: dbt debug
-    - run: dbt compile
+    - run: cd dbt/my_dbt_project3 && dbt debug
+    - run: cd dbt/my_dbt_project3 && dbt compile
