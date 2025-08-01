@@ -1,8 +1,8 @@
-name: CI Pipeline
+name: Simple CI
 
 on:
   push:
-    branches: [ main, kayla_dev ]
+    branches: [ main, develop ]
   pull_request:
     branches: [ main ]
 
@@ -23,5 +23,28 @@ jobs:
       with:
         python-version: '3.11'
     - run: pip install dbt-core dbt-snowflake
+    
+    # Create profiles.yml file for CI
+    - name: Create profiles.yml
+      run: |
+        mkdir -p dbt/my_dbt_project3
+        cat > dbt/my_dbt_project3/profiles.yml << EOF
+        dags_of_our_lives:
+          target: dev
+          outputs:
+            dev:
+              type: snowflake
+              account: "${{ secrets.SNOWFLAKE_ACCOUNT }}"
+              user: "${{ secrets.SNOWFLAKE_USER }}"
+              password: "${{ secrets.SNOWFLAKE_PASSWORD }}"
+              role: DBT_ROLE
+              database: "${{ secrets.SNOWFLAKE_DATABASE }}"
+              warehouse: "${{ secrets.SNOWFLAKE_WAREHOUSE }}"
+              schema: "${{ secrets.SNOWFLAKE_SCHEMA }}"
+              threads: 4
+        EOF
+    
+    - run: cd dbt/my_dbt_project3 && dbt deps
     - run: cd dbt/my_dbt_project3 && dbt debug
     - run: cd dbt/my_dbt_project3 && dbt compile
+    - run: cd dbt/my_dbt_project3 && dbt test
