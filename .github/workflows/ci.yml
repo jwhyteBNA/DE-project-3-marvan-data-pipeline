@@ -25,16 +25,6 @@ jobs:
         python-version: '3.11'
     - run: pip install dbt-core dbt-snowflake
     
-    # Debug environment variables
-    - name: Debug environment variables
-      run: |
-        echo "SNOWFLAKE_ACCOUNT: $SNOWFLAKE_ACCOUNT"
-        echo "SNOWFLAKE_USER: $SNOWFLAKE_USER"
-        echo "SNOWFLAKE_DATABASE: $SNOWFLAKE_DATABASE"
-        echo "SNOWFLAKE_WAREHOUSE: $SNOWFLAKE_WAREHOUSE"
-        echo "SNOWFLAKE_SCHEMA: $SNOWFLAKE_SCHEMA"
-        echo "Password length: ${#SNOWFLAKE_PASSWORD}"
-    
     # Create profiles.yml file for CI
     - name: Create profiles.yml
       run: |
@@ -58,5 +48,3 @@ jobs:
     - run: cd dbt/my_dbt_project3 && dbt debug
     - run: cd dbt/my_dbt_project3 && dbt compile
     - run: cd dbt/my_dbt_project3 && dbt test
-
-    # testing
