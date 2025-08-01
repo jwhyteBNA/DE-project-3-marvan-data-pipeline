@@ -28,7 +28,7 @@ jobs:
     - name: Create profiles.yml
       run: |
         mkdir -p dbt/my_dbt_project3
-        cat > dbt/my_dbt_project3/profiles.yml << 'EOF'
+        cat > dbt/my_dbt_project3/profiles.yml << EOF
         dags_of_our_lives:
           target: dev
           outputs:
