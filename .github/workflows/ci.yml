@@ -58,3 +58,5 @@ jobs:
     - run: cd dbt/my_dbt_project3 && dbt debug
     - run: cd dbt/my_dbt_project3 && dbt compile
     - run: cd dbt/my_dbt_project3 && dbt test
+
+    # testing
