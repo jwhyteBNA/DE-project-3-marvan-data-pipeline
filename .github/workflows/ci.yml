@@ -34,13 +34,13 @@ jobs:
           outputs:
             dev:
               type: snowflake
-              account: ${{ secrets.SNOWFLAKE_ACCOUNT }}
-              user: ${{ secrets.SNOWFLAKE_USER }}
-              password: ${{ secrets.SNOWFLAKE_PASSWORD }}
+              account: "{{ env_var('SNOWFLAKE_ACCOUNT') }}"
+              user: "{{ env_var('SNOWFLAKE_USER') }}"
+              password: "{{ env_var('SNOWFLAKE_PASSWORD') }}"
               role: DBT_ROLE
-              database: ${{ secrets.SNOWFLAKE_DATABASE }}
-              warehouse: ${{ secrets.SNOWFLAKE_WAREHOUSE }}
-              schema: ${{ secrets.SNOWFLAKE_SCHEMA }}
+              database: "{{ env_var('SNOWFLAKE_DATABASE') }}"
+              warehouse: "{{ env_var('SNOWFLAKE_WAREHOUSE') }}"
+              schema: "{{ env_var('SNOWFLAKE_SCHEMA') }}"
               threads: 4
         EOF
     
