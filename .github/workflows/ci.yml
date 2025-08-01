@@ -28,19 +28,19 @@ jobs:
     - name: Create profiles.yml
       run: |
         mkdir -p dbt/my_dbt_project3
-        cat > dbt/my_dbt_project3/profiles.yml << EOF
+        cat > dbt/my_dbt_project3/profiles.yml << 'EOF'
         dags_of_our_lives:
           target: dev
           outputs:
             dev:
               type: snowflake
-              account: "${{ secrets.SNOWFLAKE_ACCOUNT }}"
-              user: "${{ secrets.SNOWFLAKE_USER }}"
-              password: "${{ secrets.SNOWFLAKE_PASSWORD }}"
+              account: ${{ secrets.SNOWFLAKE_ACCOUNT }}
+              user: ${{ secrets.SNOWFLAKE_USER }}
+              password: ${{ secrets.SNOWFLAKE_PASSWORD }}
               role: DBT_ROLE
-              database: "${{ secrets.SNOWFLAKE_DATABASE }}"
-              warehouse: "${{ secrets.SNOWFLAKE_WAREHOUSE }}"
-              schema: "${{ secrets.SNOWFLAKE_SCHEMA }}"
+              database: ${{ secrets.SNOWFLAKE_DATABASE }}
+              warehouse: ${{ secrets.SNOWFLAKE_WAREHOUSE }}
+              schema: ${{ secrets.SNOWFLAKE_SCHEMA }}
               threads: 4
         EOF
     
