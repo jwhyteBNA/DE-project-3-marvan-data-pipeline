@@ -14,18 +14,12 @@ clean-targets:         # directories to be removed by `dbt clean`
   - "target"
   - "dbt_packages"
 
-# Test configurations
-tests:
-  my_dbt_project3:
-    +store_failures: true  # Store test failures in the database for debugging
-    +severity: 'error'     # Treat test failures as errors
-
 models:
   my_dbt_project3:
     silver:
       +materialized: incremental
-      +schema: SILVER
+      +schema: SILVER 
     gold:
       +materialized: incremental
       +schema: GOLD
-      +on_schema_change: 'fail'  # Fail if schema changes unexpectedly
+      +on_schema_change: 'fail'
